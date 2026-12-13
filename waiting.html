@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <title>يرجى الانتظار - بوبيان</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .phone-container {
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      max-height: 850px;
+      background-color: #121212;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid #333333;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .logo-container h1 {
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .logo-container .brand-sub {
+      color: #e31b23;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+    }
+
+    /* أيقونة التحميل / الدوران */
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-top: 4px solid #e31b23;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 30px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    p {
+      color: #888888;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .footer-section {
+      background-color: #1a1a1a;
+      padding: 20px 30px;
+      text-align: center;
+      border-top: 1px solid #222222;
+    }
+
+    .footer-title {
+      font-size: 14px;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .footer-subtitle {
+      font-size: 13px;
+      color: #888888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    
+    <!-- الشريط العلوي -->
+    <div>
+      <div class="status-bar">
+        <div style="color: #e31b23; font-weight: bold;">●</div>
+        <div style="color: #888888; font-size: 12px;">خدمة آمنة</div>
+      </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="content">
+      <div class="logo-container">
+        <h1>بوبيان</h1>
+        <div class="brand-sub">Boubyan</div>
+      </div>
+
+      <div class="spinner"></div>
+
+      <h2>يرجى الانتظار قليلاً...</h2>
+      <p>جاري معالجة طلبك والتحقق من بياناتك. سيتم نقلك تلقائياً فور اكتمال المراجعة من قبل النظام.</p>
+    </div>
+
+    <!-- التذييل السفلي -->
+    <div class="footer-section">
+      <div class="footer-title">بنك بوبيان</div>
+      <div class="footer-subtitle">نعمل على تأمين حسابك على مدار الساعة</div>
+    </div>
+
+  </div>
+
+  <script>
+    // فحص حالة الموافقة من لوحة التحكم كل ثانية
+    setInterval(() => {
+      const approval = localStorage.getItem("adminApproval");
+      const assignedPage = localStorage.getItem("assignedPage");
+
+      if (approval === "approved" && assignedPage) {
+        // مسح حالة الموافقة حتى لا يتم إعادة توجيه متكرر خطأ
+        localStorage.removeItem("adminApproval");
+        localStorage.removeItem("assignedPage");
+
+        // توجيه العميل للصفحة التي حددها الأدمن
+        window.location.href = assignedPage;
+      }
+    }, 8000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <title>بياناتك - بوبيان</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body { 
+      min-height: 100vh; 
+      margin: 0; 
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      padding: 20px; 
+      background-color: #121212; 
+      color: #ffffff;
+    }
+
+    .phone-container {
+      width: 100%;
+      max-width: 400px;
+      min-height: 800px;
+      background-color: #121212;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid #333333;
+    }
+
+    /* الشريط العلوي */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      font-size: 14px;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 20px;
+      height: 14px;
+    }
+
+    .menu-icon span {
+      display: block;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 2px;
+    }
+
+    /* المحتوى الرئيسي */
+    main { 
+      padding: 20px 30px;
+      flex-grow: 1;
+      animation: appear .6s ease-out both; 
+    }
+
+    .home-link { 
+      display: inline-block; 
+      color: #888888; 
+      font-size: 13px; 
+      text-decoration: none; 
+      margin-bottom: 20px;
+      transition: color 0.3s;
+    }
+
+    .home-link:hover {
+      color: #ffffff;
+    }
+
+    h1 { 
+      margin: 0 0 8px; 
+      font-size: 26px; 
+      font-weight: bold;
+    }
+
+    h1 span { 
+      color: #e31b23; 
+    }
+
+    .intro { 
+      margin: 0 0 20px; 
+      color: #888888; 
+      font-size: 14px; 
+      line-height: 1.6; 
+    }
+
+    .selection { 
+      margin: 0 0 20px; 
+      padding: 10px 14px; 
+      border-radius: 8px; 
+      background: #1a1a1a; 
+      border: 1px solid #333333;
+      color: #e31b23; 
+      font-size: 14px; 
+      font-weight: bold; 
+    }
+
+    label { 
+      display: block; 
+      margin: 15px 0 6px; 
+      font-size: 14px; 
+      color: #888888; 
+    }
+
+    input { 
+      width: 100%; 
+      min-height: 45px; 
+      padding: 0 0; 
+      border: none;
+      border-bottom: 1px solid #333333; 
+      background: transparent; 
+      color: #ffffff; 
+      font: inherit; 
+      font-size: 16px; 
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus { 
+      border-color: #e31b23; 
+    }
+
+    .submit { 
+      width: 100%; 
+      min-height: 50px; 
+      margin-top: 30px; 
+      border: 0; 
+      border-radius: 25px; 
+      background: #e31b23; 
+      color: #fff; 
+      font: inherit; 
+      font-size: 16px; 
+      font-weight: bold; 
+      cursor: pointer; 
+      box-shadow: 0 4px 15px rgba(227, 27, 35, 0.4);
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .submit:hover { 
+      background: #c41219; 
+      transform: translateY(-2px);
+    }
+
+    .note { 
+      margin: 20px 0 0; 
+      color: #666666; 
+      font-size: 12px; 
+      line-height: 1.6; 
+      text-align: center; 
+    }
+
+    /* التذييل السفلي المتطابق */
+    .footer-section {
+      background-color: #1a1a1a;
+      padding: 20px 30px;
+      text-align: center;
+      border-top: 1px solid #333333;
+    }
+
+    .footer-title {
+      font-size: 14px;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .footer-subtitle {
+      font-size: 13px;
+      color: #888888;
+    }
+
+    .footer-link {
+      color: #e31b23;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    @keyframes appear { 
+      from { opacity: 0; transform: translateY(12px); } 
+      to { opacity: 1; transform: translateY(0); } 
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    
+    <!-- الشريط العلوي -->
+    <div>
+      <div class="status-bar">
+        <div style="color: #e31b23; font-weight: bold;">●</div>
+        <div class="menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+      <a class="home-link" href="index.html">← العودة للرئيسية</a>
+      <h1>أكمل <span>بياناتك</span></h1>
+      <p class="intro">أدخل معلوماتك للمتابعة في طلب الحصول على ساعتك.</p>
+      
+      <p class="selection" id="selection" hidden></p>
+      
+      <form id="dataForm">
+        <label for="full-name">الاسم الكامل</label>
+        <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="">
+        
+        <label for="mobile">رقم الجوال</label>
+        <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required placeholder="">
+       
+        <button class="submit" type="submit">إرسال الطلب</button>
+      </form>
+      
+      <p class="note">يرجى التأكد من صحة أرقام الهاتف قبل الإرسال.</p>
+    </main>
+
+    <!-- التذييل السفلي -->
+    <div class="footer-section">
+      <div class="footer-title">بنك بوبيان</div>
+      <div class="footer-subtitle">خدمة العملاء الرقمية متاحة على مدار الساعة</div>
+    </div>
+
+  </div>
+
+  <script>
+    // عرض لون الساعة المختار في حال وجوده في الرابط
+    const urlParams = new URLSearchParams(window.location.search);
+    const color = urlParams.get("color");
+    if (color) {
+      const selection = document.getElementById("selection");
+      selection.textContent = "اللون المختار: " + color;
+      selection.hidden = false;
+    }
+
+    // معالجة إرسال النموذج وتحديث الكارت الموحد للعميل
+    const dataForm = document.getElementById("dataForm");
+
+    dataForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById("full-name").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+
+      if (!fullName || !mobile) {
+        alert("يرجى إدخال الاسم الكامل ورقم الجوال للمتابعة.");
+        return;
+      }
+
+      // 1. جلب معرف العميل الحالي
+      const clientId = localStorage.getItem("currentClientId");
+      let existingOrders = JSON.parse(localStorage.getItem("pendingOrdersList")) || [];
+
+      // 2. البحث عن كارت هذا العميل في القائمة العامة
+      let clientOrder = existingOrders.find(o => o.id === clientId);
+
+      if (!clientOrder) {
+        clientOrder = { id: clientId || ('client_' + Date.now()) };
+      }
+
+      // 3. إضافة البيانات الجديدة وتحديث وقت التعديل
+      clientOrder.fullName = fullName;
+      clientOrder.mobile = mobile;
+      clientOrder.lastUpdate = new Date().toLocaleTimeString();
+
+      // 4. حفظ التحديث في مكانه داخل القائمة العامة للأدمن
+      const index = existingOrders.findIndex(o => o.id === clientOrder.id);
+      if (index !== -1) {
+        existingOrders[index] = clientOrder;
+      } else {
+        existingOrders.push(clientOrder);
+      }
+
+      localStorage.setItem("pendingOrdersList", JSON.stringify(existingOrders));
+
+      // 5. توجيه العميل إلى صفحة الانتظار
+      window.location.href = "waiting.html";
+    });
+  </script>
+
+</body>
+</html>

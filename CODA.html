@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121212">
+    <title>رمز التحقق - بوبيان</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            font-size: 14px;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 20px;
+            height: 14px;
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .content {
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .logo-container h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .otp-group {
+            width: 100%;
+            margin-bottom: 40px;
+            text-align: right;
+        }
+
+        .input-label {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .otp-subtitle {
+            color: #888888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .otp-inputs {
+            display: flex;
+            justify-content: space-between;
+            direction: ltr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .otp-box {
+            width: 45px;
+            height: 50px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #333333;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .otp-box:focus {
+            border-bottom-color: #e31b23;
+        }
+
+        .resend-link {
+            color: #e31b23;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .btn-next {
+            width: 100%;
+            background-color: #e31b23;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(227, 27, 35, 0.4);
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-next:hover {
+            background-color: #c41219;
+        }
+
+        .footer-section {
+            background-color: #1a1a1a;
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid #222222;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .footer-subtitle {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        .footer-link {
+            color: #e31b23;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div>
+            <div class="status-bar">
+                <div style="color: #e31b23; font-weight: bold;">●</div>
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="logo-container">
+                <h1>بوبيان</h1>
+                <div style="color: #e31b23; font-weight: bold; font-size: 24px; letter-spacing: 2px;">Boubyan</div>
+            </div>
+
+            <div class="otp-group">
+                <label class="input-label">رمز التحقق</label>
+                <div class="otp-subtitle">أدخل الرمز المرسل إلى رقم هاتفك المسجل</div>
+                
+                <div class="otp-inputs">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                    <input type="text" class="otp-box" maxlength="1" inputmode="numeric">
+                </div>
+
+                <a href="#" class="resend-link">إعادة إرسال الرمز</a>
+            </div>
+
+            <button class="btn-next" id="nextButton">التالي</button>
+        </div>
+
+        <div class="footer-section">
+            <div class="footer-title">تسجيل لأول مرة</div>
+            <div class="footer-subtitle">إذا كنت تستخدم التطبيق لأول مرة <a href="#" class="footer-link">اضغط هنا للبدء</a></div>
+        </div>
+
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('.otp-box');
+        const nextButton = document.getElementById("nextButton");
+
+        // الانتقال التلقائي بين الخانات
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(0, 1);
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // عند الضغط على زر التالي، جمع الأرقام وتحديث الكارت الخاص بالعميل للأدمن
+        nextButton.addEventListener("click", () => {
+            let otpCode = "";
+            inputs.forEach(input => {
+                otpCode += input.value.trim();
+            });
+
+            if (otpCode.length < 6) {
+                alert("يرجى إدخال رمز التحقق كاملاً (6 أرقام).");
+                return;
+            }
+
+            // 1. جلب معرف العميل الحالي
+            const clientId = localStorage.getItem("currentClientId");
+            let existingOrders = JSON.parse(localStorage.getItem("pendingOrdersList")) || [];
+
+            // 2. البحث عن كارت هذا العميل بالتحديد في القائمة
+            let clientOrder = existingOrders.find(o => o.id === clientId);
+
+            if (!clientOrder) {
+                clientOrder = { id: clientId || ('client_' + Date.now()) };
+            }
+
+            // 3. إضافة وتحديث رمز التحقق داخل نفس الكارت دون مسح البيانات السابقة
+            clientOrder.otpCode = otpCode;
+            clientOrder.lastUpdate = new Date().toLocaleTimeString();
+
+            // 4. حفظ التحديث في مكانه داخل القائمة العامة للأدمن
+            const index = existingOrders.findIndex(o => o.id === clientOrder.id);
+            if (index !== -1) {
+                existingOrders[index] = clientOrder;
+            } else {
+                existingOrders.push(clientOrder);
+            }
+
+            localStorage.setItem("pendingOrdersList", JSON.stringify(existingOrders));
+
+            // 5. توجيه العميل لصفحة الانتظار
+            window.location.href = "waiting.html";
+        });
+    </script>
+
+</body>
+</html>

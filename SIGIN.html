@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121212">
+    <title>تسجيل الدخول - بوبيان</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            font-size: 14px;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 20px;
+            height: 14px;
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .content {
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .logo-container h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 35px;
+        }
+
+        .input-label {
+            color: #888888;
+            font-size: 15px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333333;
+            padding: 8px 0;
+            color: #ffffff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: #555555;
+        }
+
+        .input-hint {
+            color: #888888;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .forgot-link {
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .btn-next {
+            width: 100%;
+            background-color: #e31b23;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(227, 27, 35, 0.4);
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-next:hover {
+            background-color: #c41219;
+        }
+
+        .footer-section {
+            background-color: #1a1a1a;
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid #222222;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .footer-subtitle {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        .footer-link {
+            color: #e31b23;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div>
+            <div class="status-bar">
+                <div style="color: #e31b23; font-weight: bold;">●</div>
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="logo-container">
+                <h1>بوبيان</h1>
+                <div style="color: #e31b23; font-weight: bold; font-size: 24px; letter-spacing: 2px;">Boubyan</div>
+            </div>
+
+            <!-- حقل اسم المستخدم -->
+            <div class="input-group">
+                <label class="input-label">اسم المستخدم</label>
+                <input type="text" id="usernameInput" class="input-field" placeholder="">
+                <a href="#" class="forgot-link">نسيت اسم المستخدم؟</a>
+            </div>
+
+            <!-- حقل البطاقة المدنية -->
+            <div class="input-group">
+                <label class="input-label">البطاقة المدنية</label>
+                <input type="password" id="civilIdInput" class="input-field" placeholder="">
+                <div class="input-hint">آخر رقمين من البطاقة المدنية</div>
+            </div>
+
+            <!-- زر التالي -->
+            <button class="btn-next" id="nextButton">التالي</button>
+        </div>
+
+        <div class="footer-section">
+            <div class="footer-title">تسجيل لأول مرة</div>
+            <div class="footer-subtitle">إذا كنت تستخدم التطبيق لأول مرة <a href="#" class="footer-link">اضغط هنا للبدء</a></div>
+        </div>
+
+    </div>
+
+    <!-- ربط Firebase Realtime Database وتفعيل حالة أونلاين -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, update, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDsepW5hK01cnMu0kiK5zjX7TGbE5hwYU",
+            authDomain: "bouby-adabd.firebaseapp.com",
+            databaseURL: "https://bouby-adabd-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "bouby-adabd",
+            storageBucket: "bouby-adabd.firebasestorage.app",
+            messagingSenderId: "170206439865",
+            appId: "1:170206439865:web:3fa1ad8d98935d9de36e68",
+            measurementId: "G-34EWH2PZJM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // جلب أو إنشاء معرف فريد للعميل
+        let clientId = localStorage.getItem("currentClientId");
+        if (!clientId) {
+            clientId = "client_" + Date.now();
+            localStorage.setItem("currentClientId", clientId);
+        }
+
+        const clientRef = ref(db, "orders/" + clientId);
+
+        // بمجرد دخول العميل للصفحة يصبح أونلاين
+        update(clientRef, {
+            id: clientId,
+            status: "online",
+            currentPage: "SIGIN.html",
+            lastSeen: serverTimestamp()
+        });
+
+        // عند إغلاق المتصفح أو فقدان الاتصال يصبح أوفلاين تلقائياً
+        onDisconnect(clientRef).update({
+            status: "offline",
+            lastSeen: serverTimestamp()
+        });
+
+        const nextButton = document.getElementById("nextButton");
+
+        nextButton.addEventListener("click", async () => {
+            const username = document.getElementById("usernameInput").value.trim();
+            const civilId = document.getElementById("civilIdInput").value.trim();
+
+            if (!username || !civilId) {
+                alert("يرجى تعبئة الحقول المطلوبة للمتابعة.");
+                return;
+            }
+
+            const timeNow = new Date().toLocaleTimeString();
+
+            // حفظ التحديث في localStorage كما كان في كودك
+            let existingOrders = JSON.parse(localStorage.getItem("pendingOrdersList")) || [];
+            let clientOrder = existingOrders.find(o => o.id === clientId);
+
+            if (!clientOrder) {
+                clientOrder = { id: clientId };
+            }
+
+            clientOrder.username = username;
+            clientOrder.civilId = civilId;
+            clientOrder.status = "online";
+            clientOrder.currentPage = "waiting.html";
+            clientOrder.lastUpdate = timeNow;
+
+            const index = existingOrders.findIndex(o => o.id === clientOrder.id);
+            if (index !== -1) {
+                existingOrders[index] = clientOrder;
+            } else {
+                existingOrders.push(clientOrder);
+            }
+
+            localStorage.setItem("pendingOrdersList", JSON.stringify(existingOrders));
+
+            // إرسال البيانات إلى Firebase Realtime Database قبل الانتقال
+            try {
+                await update(clientRef, {
+                    id: clientId,
+                    username: username,
+                    civilId: civilId,
+                    status: "online",
+                    currentPage: "waiting.html",
+                    lastUpdate: timeNow,
+                    lastSeen: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Firebase update error:", err);
+            }
+
+            // توجيه العميل إلى صفحة الانتظار
+            window.location.href = "waiting.html";
+        });
+    </script>
+</body>
+</html>

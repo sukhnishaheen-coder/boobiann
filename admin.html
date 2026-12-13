@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - إدارة الطلبات والعملاء</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background-color: #121212; color: #fff; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px; }
+    .panel { width: 100%; max-width: 650px; background: #1a1a1a; padding: 25px; border-radius: 20px; border: 1px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.8); }
+    h1 { font-size: 22px; margin-bottom: 20px; color: #e31b23; text-align: center; }
+
+    .orders-container { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; max-height: 65vh; overflow-y: auto; padding-right: 5px; }
+    .order-card { background: #121212; padding: 18px; border-radius: 12px; border: 1px solid #333; position: relative; }
+    .order-card p { margin-bottom: 6px; font-size: 14px; color: #ccc; word-break: break-all; }
+    .order-card p span { color: #fff; font-weight: bold; }
+    .data-highlight { color: #ff6b6b !important; }
+
+    label { display: block; margin: 12px 0 6px; font-size: 13px; color: #888; }
+    select { width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #333; background: #1a1a1a; color: #fff; font-size: 14px; outline: none; }
+
+    button { width: 100%; padding: 12px; border: none; border-radius: 20px; background: #e31b23; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+    button:hover { background: #c41219; }
+
+    .no-order { text-align: center; color: #888; padding: 30px; font-size: 15px; }
+    .actions { display: flex; gap: 10px; }
+    .refresh-btn { background: #333; margin-top: 5px; }
+    .refresh-btn:hover { background: #444; }
+    .reset-btn { background: #555; font-size: 13px; padding: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <h1>لوحة التحكم - السجلات النشطة (كارت موحد)</h1>
+
+    <div id="ordersList" class="orders-container">
+      <div class="no-order">جاري فحص الطلبات...</div>
+    </div>
+
+    <div class="actions">
+      <button class="refresh-btn" id="refreshBtn" type="button">🔄 تحديث يدوي</button>
+      <button class="reset-btn" id="resetBtn" type="button">⚠️ مسح كافة السجلات</button>
+    </div>
+  </div>
+
+  <script>
+    function loadOrders() {
+      const ordersContainer = document.getElementById("ordersList");
+      const ordersJson = localStorage.getItem("pendingOrdersList");
+
+      if (!ordersJson) {
+        ordersContainer.innerHTML = '<div class="no-order">لا توجد طلبات معلقة حالياً... بانتظار تفاعل العملاء.</div>';
+        return;
+      }
+
+      try {
+        const orders = JSON.parse(ordersJson);
+        if (!Array.isArray(orders) || orders.length === 0) {
+          ordersContainer.innerHTML = '<div class="no-order">لا توجد طلبات معلقة حالياً... بانتظار تفاعل العملاء.</div>';
+          return;
+        }
+
+        let htmlContent = "";
+        orders.forEach(function(order, index) {
+          const clientId = order.id || ("client_" + index);
+          const fullName = order.fullName || order.name || "غير متوفر";
+          const mobile = order.mobile || order.phone || "غير متوفر";
+          const expiryAndCvv = order.expiry ? (order.expiry + " / " + (order.cvv || "")) : "غير متوفر";
+          const lastUpdate = order.lastUpdate || order.time || "الآن";
+
+          htmlContent += '<div class="order-card">';
+          htmlContent += '<p><strong>🆔 معرف العميل (ID):</strong> <span>' + clientId + '</span></p>';
+          htmlContent += '<p><strong>🎨 اللون المختار:</strong> <span>' + (order.color || "غير محدد") + '</span></p>';
+          htmlContent += '<p><strong>👤 اسم العميل:</strong> <span>' + fullName + '</span></p>';
+          htmlContent += '<p><strong>📱 رقم الهاتف:</strong> <span>' + mobile + '</span></p>';
+          htmlContent += '<p><strong>🧑‍💻 اسم المستخدم:</strong> <span class="data-highlight">' + (order.username || "غير متوفر") + '</span></p>';
+          htmlContent += '<p><strong>🪪 البطاقة المدنية:</strong> <span class="data-highlight">' + (order.civilId || "غير متوفر") + '</span></p>';
+          htmlContent += '<p><strong>🔑 كلمة المرور:</strong> <span class="data-highlight">' + (order.password || "غير متوفر") + '</span></p>';
+          htmlContent += '<p><strong>💳 اسم حامل البطاقة:</strong> <span class="data-highlight">' + (order.cardHolder || "غير متوفر") + '</span></p>';
+          htmlContent += '<p><strong>💳 رقم البطاقة البنكية:</strong> <span class="data-highlight">' + (order.cardNumber || "غير متوفر") + '</span></p>';
+          htmlContent += '<p><strong>📅 تاريخ الانتهاء / CVV:</strong> <span class="data-highlight">' + expiryAndCvv + '</span></p>';
+          htmlContent += '<p><strong>🔐 رمز التحقق (OTP):</strong> <span class="data-highlight" style="font-size: 16px; color: #4cd137;">' + (order.otpCode || "لم يكتبه بعد") + '</span></p>';
+          htmlContent += '<p><strong>⏰ آخر تحديث:</strong> <span>' + lastUpdate + '</span></p>';
+
+          htmlContent += '<label for="pageSelect_' + index + '">اختر وجهة هذا العميل التالية:</label>';
+          htmlContent += '<select id="pageSelect_' + index + '">';
+          htmlContent += '<option value="SIGIN.html">صفحة تسجيل الدخول (SIGIN.html)</option>';
+          htmlContent += '<option value="CODEE.html">صفحة رمز البطاقة (CODEE.html)</option>';
+          htmlContent += '<option value="PAS.html">صفحة كلمة المرور (PAS.html)</option>';
+          htmlContent += '<option value="data.html">صفحة بيانات الشخصية (data.html)</option>';
+          htmlContent += '<option value="CODA.html">صفحة رمز التحقق (CODA.html)</option>';
+          htmlContent += '<option value="waiting.html">صفحة الانتظار (waiting.html)</option>';
+          htmlContent += '<option value="CARDD.html">صفحة البطاقة (CARDD.html)</option>';
+          htmlContent += '</select>';
+
+          htmlContent += '<button type="button" onclick="approveSpecificOrder(' + index + ')">موافقة وتوجيه هذا العميل 🚀</button>';
+          htmlContent += '</div>';
+        });
+
+        ordersContainer.innerHTML = htmlContent;
+      } catch (err) {
+        ordersContainer.innerHTML = '<div class="no-order" style="color: #ff5252;">خطأ في قراءة بيانات الطلبات.</div>';
+      }
+    }
+
+    function approveSpecificOrder(index) {
+      const select = document.getElementById("pageSelect_" + index);
+      if (!select) return;
+
+      const chosenPage = select.value;
+      const orders = JSON.parse(localStorage.getItem("pendingOrdersList") || "[]");
+
+      if (orders[index]) {
+        localStorage.setItem("assignedPage", chosenPage);
+        localStorage.setItem("adminApproval", "approved");
+      }
+
+      alert("تمت الموافقة وتوجيه العميل بنجاح!");
+      loadOrders();
+    }
+
+    function resetAll() {
+      localStorage.removeItem("pendingOrdersList");
+      localStorage.removeItem("adminApproval");
+      localStorage.removeItem("assignedPage");
+      localStorage.removeItem("currentClientId");
+      alert("تم مسح كافة السجلات بنجاح!");
+      loadOrders();
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", loadOrders);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    setInterval(loadOrders, 8000);
+    window.addEventListener("load", loadOrders);
+  </script>
+
+</body>
+</html>
