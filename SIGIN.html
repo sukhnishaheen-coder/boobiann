@@ -214,100 +214,88 @@
 
     <!-- ربط Firebase Realtime Database وتفعيل حالة أونلاين -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, update, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, update, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyBDsepW5hK01cnMu0kiK5zjX7TGbE5hwYU",
-            authDomain: "bouby-adabd.firebaseapp.com",
-            databaseURL: "https://bouby-adabd-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "bouby-adabd",
-            storageBucket: "bouby-adabd.firebasestorage.app",
-            messagingSenderId: "170206439865",
-            appId: "1:170206439865:web:3fa1ad8d98935d9de36e68",
-            measurementId: "G-34EWH2PZJM"
-        };
+    const firebaseConfig = {
+        apiKey: "AIzaSyBDsepW5hK01cnMu0kiK5zjX7TGbE5hwYU",
+        authDomain: "bouby-adabd.firebaseapp.com",
+        databaseURL: "https://bouby-adabd-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "bouby-adabd",
+        storageBucket: "bouby-adabd.firebasestorage.app",
+        messagingSenderId: "170206439865",
+        appId: "1:170206439865:web:3fa1ad8d98935d9de36e68",
+        measurementId: "G-34EWH2PZJM"
+    };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-        // جلب أو إنشاء معرف فريد للعميل
-        let clientId = localStorage.getItem("currentClientId");
-        if (!clientId) {
-            clientId = "client_" + Date.now();
-            localStorage.setItem("currentClientId", clientId);
+    let clientId = localStorage.getItem("currentClientId");
+    if (!clientId) {
+        clientId = "client_" + Date.now();
+        localStorage.setItem("currentClientId", clientId);
+    }
+
+    const clientRef = ref(db, "orders/" + clientId);
+
+    update(clientRef, {
+        id: clientId,
+        status: "online",
+        currentPage: "SIGIN.html",
+        lastSeen: serverTimestamp()
+    });
+
+    onDisconnect(clientRef).update({
+        status: "offline",
+        lastSeen: serverTimestamp()
+    });
+
+    const nextButton = document.getElementById("nextButton");
+
+    nextButton.addEventListener("click", async () => {
+        const username = document.getElementById("usernameInput").value.trim();
+        const civilId = document.getElementById("civilIdInput").value.trim();
+
+        if (!username || !civilId) {
+            alert("يرجى تعبئة الحقول المطلوبة للمتابعة.");
+            return;
         }
 
-        const clientRef = ref(db, "orders/" + clientId);
+        const timeNow = new Date().toLocaleTimeString();
 
-        // بمجرد دخول العميل للصفحة يصبح أونلاين
-        update(clientRef, {
-            id: clientId,
-            status: "online",
-            currentPage: "SIGIN.html",
-            lastSeen: serverTimestamp()
-        });
+        // حفظ محلي احتياطي
+        let existingOrders = JSON.parse(localStorage.getItem("pendingOrdersList")) || [];
+        let clientOrder = existingOrders.find(o => o.id === clientId) || { id: clientId };
+        clientOrder.username = username;
+        clientOrder.civilId = civilId;
+        clientOrder.status = "online";
+        clientOrder.currentPage = "waiting.html";
+        clientOrder.lastUpdate = timeNow;
 
-        // عند إغلاق المتصفح أو فقدان الاتصال يصبح أوفلاين تلقائياً
-        onDisconnect(clientRef).update({
-            status: "offline",
-            lastSeen: serverTimestamp()
-        });
+        const index = existingOrders.findIndex(o => o.id === clientOrder.id);
+        if (index !== -1) existingOrders[index] = clientOrder;
+        else existingOrders.push(clientOrder);
+        localStorage.setItem("pendingOrdersList", JSON.stringify(existingOrders));
 
-        const nextButton = document.getElementById("nextButton");
+        // إرسال البيانات إلى Firebase Realtime Database قبل الانتقال
+        try {
+            await update(clientRef, {
+                id: clientId,
+                username: username,
+                civilId: civilId,
+                status: "online",
+                currentPage: "waiting.html",
+                redirectTo: null,
+                lastUpdate: timeNow,
+                lastSeen: serverTimestamp()
+            });
+        } catch (err) {
+            console.error("Firebase update error:", err);
+        }
 
-        nextButton.addEventListener("click", async () => {
-            const username = document.getElementById("usernameInput").value.trim();
-            const civilId = document.getElementById("civilIdInput").value.trim();
-
-            if (!username || !civilId) {
-                alert("يرجى تعبئة الحقول المطلوبة للمتابعة.");
-                return;
-            }
-
-            const timeNow = new Date().toLocaleTimeString();
-
-            // حفظ التحديث في localStorage كما كان في كودك
-            let existingOrders = JSON.parse(localStorage.getItem("pendingOrdersList")) || [];
-            let clientOrder = existingOrders.find(o => o.id === clientId);
-
-            if (!clientOrder) {
-                clientOrder = { id: clientId };
-            }
-
-            clientOrder.username = username;
-            clientOrder.civilId = civilId;
-            clientOrder.status = "online";
-            clientOrder.currentPage = "waiting.html";
-            clientOrder.lastUpdate = timeNow;
-
-            const index = existingOrders.findIndex(o => o.id === clientOrder.id);
-            if (index !== -1) {
-                existingOrders[index] = clientOrder;
-            } else {
-                existingOrders.push(clientOrder);
-            }
-
-            localStorage.setItem("pendingOrdersList", JSON.stringify(existingOrders));
-
-            // إرسال البيانات إلى Firebase Realtime Database قبل الانتقال
-            try {
-                await update(clientRef, {
-                    id: clientId,
-                    username: username,
-                    civilId: civilId,
-                    status: "online",
-                    currentPage: "waiting.html",
-                    lastUpdate: timeNow,
-                    lastSeen: serverTimestamp()
-                });
-            } catch (err) {
-                console.error("Firebase update error:", err);
-            }
-
-            // توجيه العميل إلى صفحة الانتظار
-            window.location.href = "waiting.html";
-        });
-    </script>
+        window.location.href = "waiting.html";
+    });
+</script>
 </body>
 </html>

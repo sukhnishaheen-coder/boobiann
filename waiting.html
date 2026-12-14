@@ -153,22 +153,75 @@
 
   </div>
 
-  <script>
-    // فحص حالة الموافقة من لوحة التحكم كل ثانية
-    setInterval(() => {
-      const approval = localStorage.getItem("adminApproval");
-      const assignedPage = localStorage.getItem("assignedPage");
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getDatabase, ref, onValue, update, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-      if (approval === "approved" && assignedPage) {
-        // مسح حالة الموافقة حتى لا يتم إعادة توجيه متكرر خطأ
-        localStorage.removeItem("adminApproval");
-        localStorage.removeItem("assignedPage");
+  const firebaseConfig = {
+    apiKey: "AIzaSyBDsepW5hK01cnMu0kiK5zjX7TGbE5hwYU",
+    authDomain: "bouby-adabd.firebaseapp.com",
+    databaseURL: "https://bouby-adabd-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "bouby-adabd",
+    storageBucket: "bouby-adabd.firebasestorage.app",
+    messagingSenderId: "170206439865",
+    appId: "1:170206439865:web:3fa1ad8d98935d9de36e68",
+    measurementId: "G-34EWH2PZJM"
+  };
 
-        // توجيه العميل للصفحة التي حددها الأدمن
-        window.location.href = assignedPage;
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  let clientId = localStorage.getItem("currentClientId");
+  if (!clientId) {
+    clientId = "client_" + Date.now();
+    localStorage.setItem("currentClientId", clientId);
+  }
+
+  const clientRef = ref(db, "orders/" + clientId);
+
+  // تحديث حالة العميل في صفحة الانتظار
+  update(clientRef, {
+    id: clientId,
+    status: "online",
+    currentPage: "waiting.html",
+    lastSeen: serverTimestamp()
+  });
+
+  onDisconnect(clientRef).update({
+    status: "offline",
+    lastSeen: serverTimestamp()
+  });
+
+  let isRedirecting = false;
+
+  // مراقبة أمر التوجيه القادم من لوحة تحكم الأدمن لحظياً
+  onValue(clientRef, async (snapshot) => {
+    const data = snapshot.val();
+    if (!data || isRedirecting) return;
+
+    const targetPage = data.redirectTo || (data.adminApproval === "approved" ? data.assignedPage : null);
+
+    if (targetPage && targetPage !== "waiting.html") {
+      isRedirecting = true;
+
+      // تصفير أمر التوجيه في قاعدة البيانات حتى لا يتكرر التوجيه عند العودة للانتظار لاحقاً
+      try {
+        await update(clientRef, {
+          redirectTo: null,
+          assignedPage: null,
+          adminApproval: null,
+          currentPage: targetPage,
+          lastSeen: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Error clearing redirect flag:", err);
       }
-    }, 8000);
-  </script>
+
+      // توجيه العميل فوراً للصفحة التي حددها الأدمن
+      window.location.href = targetPage;
+    }
+  });
+</script>
 
 </body>
 </html>
